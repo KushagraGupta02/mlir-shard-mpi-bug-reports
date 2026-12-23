@@ -1,6 +1,6 @@
 # Status
 
-Last checked 2026-12-13 on llvm-project main `f51b0d39e33`. The issues and pull requests below were read on GitHub that day. No finding has been re-run on that commit. The filed findings were re-run on main `8d98de81c` (2026-12-03) before filing, as each issue says. The others were found on main `f95203a` (2026-11-16), and their reports say which later commits the code was compared with.
+Last checked 2026-12-23 on llvm-project main `3a5379856dc`. The issues and pull requests below were read on GitHub that day. No finding has been re-run on that commit. The filed findings were re-run on main `8d98de81c` (2026-12-03) before filing, as each issue says. The others were found on main `f95203a` (2026-11-16), and their reports say which later commits the code was compared with.
 
 "Reports by others" lists issues about the same bug filed by someone else, and "Fix" lists open or merged pull requests that fix the bug, whoever wrote them.
 
@@ -17,7 +17,7 @@ Last checked 2026-12-13 on llvm-project main `f51b0d39e33`. The issues and pull 
 | [W7](tier1-wrong-code/W7-update-halo-wider-than-shard.md) | update_halo is lowered to an exchange with direct neighbours only, so a halo wider than a shard gets uninitialised data | [#250636](https://github.com/llvm/llvm-project/issues/250636), filed 2026-12-09 | none | none | open |
 | [W8](tier1-wrong-code/W8-simplify-all-gather-of-all-slice.md) | shard-simplify folds all_gather(all_slice(x)) to x, although the input of all_slice does not have to be replicated | [#250945](https://github.com/llvm/llvm-project/issues/250945), filed 2026-12-10 | none | [PR #251309](https://github.com/llvm/llvm-project/pull/251309) by dingcyrus, open | open |
 | [W9](tier1-wrong-code/W9-simplify-minui-maxui-all-reduce.md) | shard-simplify folds minui or maxui of two min or max all_reduces into a single all_reduce | [#251038](https://github.com/llvm/llvm-project/issues/251038), filed 2026-12-10 | none | [PR #251309](https://github.com/llvm/llvm-project/pull/251309) by dingcyrus, open | open |
-| [C1](listed-only/C1-shard-to-mpi-all-gather-unit-dim.md) | convert-shard-to-mpi asserts on an all_gather whose input has size 1 along the gather axis | not filed | none | [PR #251514](https://github.com/llvm/llvm-project/pull/251514) by nujaa, open | not filed |
+| [C1](listed-only/C1-shard-to-mpi-all-gather-unit-dim.md) | convert-shard-to-mpi asserts on an all_gather whose input has size 1 along the gather axis | not filed | none | [PR #251514](https://github.com/llvm/llvm-project/pull/251514) by nujaa, merged 2026-12-17 | fixed by someone else, not filed |
 | [C2](listed-only/C2-partition-drop-halo-assert.md) | shard-partition asserts when a value with halos is resharded to the same split without halos | not filed | none | none | not filed |
 | [C3](listed-only/C3-shard-to-mpi-generic-reduction-unreachable.md) | convert-shard-to-mpi reaches llvm_unreachable on an all_reduce with reduction = generic, which shard-partition emits for maxnumf and minnumf | not filed | none | none | not filed |
 | [C4](tier2-crashes/C4-partition-two-outputs-split-reduction.md) | shard-partition asserts on a linalg op with two outputs whose reduction dimension is split | [#251416](https://github.com/llvm/llvm-project/issues/251416), filed 2026-12-11 | none | none | open |
