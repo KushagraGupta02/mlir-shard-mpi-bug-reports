@@ -1,6 +1,6 @@
 # C9: sharding-propagation gives a broadcast (size 1) operand of a TOSA elementwise op the split of the result, and shard-partition then asserts
 
-Not filed upstream yet.
+Filed upstream as [#256050](https://github.com/llvm/llvm-project/issues/256050), "[fuzzer-found][MLIR][shard] sharding-propagation splits the size-1 broadcast operand of a TOSA elementwise op and shard-partition asserts", on 2026-12-24, after the sign-off in [post 7](https://discourse.llvm.org/t/reporting-about-25-bugs-in-mlirs-shard-partitioning-and-mpi-lowering/93025/7) of the thread. Before filing it was re-checked on main `e34892a5449e` (2026-12-23), where it still asserts, and the files involved are unchanged on main `df06aa1aba96` (2026-12-24).
 
 - Component: `ElementwiseShardingInterface::getIndexingMaps` in `mlir/include/mlir/Dialect/Shard/Interfaces/ShardingInterfaceImpl.h`, which gives every operand and result the identity map of the first operand's rank. It is registered for `tosa.add`, `tosa.sub`, `tosa.maximum`, `tosa.select`, `tosa.equal` and other elementwise ops in `mlir/lib/Dialect/Tosa/Extensions/ShardingInterfaceImpl.cpp` (lines 118 to 124 on main `0826adf`). The assertion is in `shardDimension` (`ShardOps.h`, `dimSize % shardCount == 0`).
 - Checked on: llvm-project main `f95203a` (2026-11-16), built with assertions. The files involved were byte-identical on main `0826adf` (2026-11-26). This has not been re-checked on current main.
